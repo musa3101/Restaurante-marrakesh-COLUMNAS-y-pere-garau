@@ -2106,8 +2106,24 @@
       }, 500);
     }
 
-    // Always show preloader for 2.8s duration so Moroccan flag animation plays in full
-    setTimeout(finishPreloader, 2800);
+    // Temporary maintenance slowdown: 5.5s preloader (originally 2800)
+    setTimeout(finishPreloader, 5500);
+
+    // Temporary maintenance slowdown on section navigation
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.length > 1) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }, 700);
+        }
+      }
+    });
   })();
 
   // === COOKIE BANNER DELAY (4.5s Delay after load) ===

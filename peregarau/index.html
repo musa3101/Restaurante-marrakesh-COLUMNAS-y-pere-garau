@@ -570,7 +570,7 @@
       speed: 2200
     });
 
-    // Hide Page Preloader after 3.5 seconds
+    // Hide Page Preloader after 5.5 seconds (temporary maintenance slowdown, originally 3500)
     window.addEventListener('load', () => {
       const preloader = document.getElementById('page-preloader');
       if (preloader) {
@@ -579,7 +579,23 @@
           setTimeout(() => {
             preloader.style.display = 'none';
           }, 500);
-        }, 3500);
+        }, 5500);
+      }
+    });
+
+    // Temporary maintenance slowdown on section navigation
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href');
+      if (targetId && targetId.length > 1) {
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) {
+          e.preventDefault();
+          setTimeout(() => {
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }, 700);
+        }
       }
     });
 

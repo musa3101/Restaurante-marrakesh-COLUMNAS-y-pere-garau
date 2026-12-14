@@ -135,36 +135,46 @@
     </div>
   </header>
 
-  <!-- Main Content - Pure Menu Pages (Ultra Clean, Full Width, No Labels) -->
+  <!-- Main Content - Maintenance Notice -->
+  <main class="flex-1 max-w-xl mx-auto px-4 mt-12 sm:mt-20 w-full flex flex-col items-center justify-center relative z-10">
+    <div class="w-full rounded-2xl border border-white/10 bg-neutral-light/90 backdrop-blur-md p-8 sm:p-10 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-tertiary/10 border border-tertiary/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl text-tertiary">engineering</span>
+      </div>
+      <h2 id="maint-title" class="font-headline font-bold text-xl sm:text-2xl text-gold-gradient tracking-wider uppercase mb-3">
+        Estamos en mantenimiento
+      </h2>
+      <p id="maint-desc" class="text-sm sm:text-base text-white/70 leading-relaxed mb-7">
+        En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.
+      </p>
+      <a href="index.html" class="inline-flex items-center gap-2 bg-white/5 hover:bg-tertiary hover:text-neutral border border-white/15 hover:border-tertiary text-white/90 font-label font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all">
+        <span class="material-symbols-outlined text-base">home</span>
+        <span id="maint-btn">Volver al inicio</span>
+      </a>
+    </div>
+  </main>
+
+  <!--
   <main class="flex-1 max-w-3xl mx-auto px-2 sm:px-4 mt-4 w-full flex flex-col gap-5 md:gap-6 relative z-10">
-    
-    <!-- Page 1 (Portada) -->
     <div id="page-container-1" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-1" src="menu/pagina_1.webp" alt="Carta Pere Garau - 1" class="w-full h-auto block select-none rounded-2xl" loading="eager">
     </div>
-
-    <!-- Page 2 -->
     <div id="page-container-2" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-2" src="menu/pagina_2.webp" alt="Carta Pere Garau - 2" class="w-full h-auto block select-none rounded-2xl" loading="lazy">
     </div>
-
-    <!-- Page 3 -->
     <div id="page-container-3" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-3" src="menu/pagina_3.webp" alt="Carta Pere Garau - 3" class="w-full h-auto block select-none rounded-2xl" loading="lazy">
     </div>
-
-    <!-- Page 4 -->
     <div id="page-container-4" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-4" src="menu/pagina_4.webp" alt="Carta Pere Garau - 4" class="w-full h-auto block select-none rounded-2xl" loading="lazy">
     </div>
-
   </main>
 
-  <!-- Interactive Floating Zoom Hint -->
   <div class="text-center mt-6 mb-4 text-xs text-white/40 px-4 relative z-10 font-light">
     <span class="material-symbols-outlined align-middle text-sm mr-1 text-tertiary">zoom_in</span>
     <span>Pellizca la pantalla o haz zoom para ampliar los detalles de la carta.</span>
   </div>
+  -->
 
   <!-- Script Translation & Interactivity -->
   <script>
@@ -211,6 +221,31 @@
           }
         }
       });
+
+      const maintTranslations = {
+        es: {
+          title: "Estamos en mantenimiento",
+          desc: "En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.",
+          btn: "Volver al inicio"
+        },
+        en: {
+          title: "Under Maintenance",
+          desc: "Our digital menu is currently temporarily unavailable due to maintenance. We apologize for the inconvenience.",
+          btn: "Back to Home"
+        },
+        fr: {
+          title: "En maintenance",
+          desc: "La carte digitale est actuellement temporairement indisponible pour cause de maintenance. Veuillez nous excuser pour la gêne occasionnée.",
+          btn: "Retour à l'accueil"
+        }
+      };
+      const t = maintTranslations[lang] || maintTranslations['es'];
+      const titleEl = document.getElementById('maint-title');
+      const descEl = document.getElementById('maint-desc');
+      const btnEl = document.getElementById('maint-btn');
+      if (titleEl) titleEl.textContent = t.title;
+      if (descEl) descEl.textContent = t.desc;
+      if (btnEl) btnEl.textContent = t.btn;
 
       const data = menuLanguages[lang] || menuLanguages['es'];
       

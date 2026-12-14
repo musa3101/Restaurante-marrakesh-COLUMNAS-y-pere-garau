@@ -123,29 +123,43 @@
     </div>
   </header>
 
-  <!-- Main Content - Menu Images (Ultra Clean, Full Width, No Overlay Badges) -->
+  <!-- Main Content - Maintenance Notice -->
+  <main class="flex-1 max-w-xl mx-auto px-4 mt-12 sm:mt-20 w-full flex flex-col items-center justify-center relative z-10">
+    <div class="w-full rounded-2xl border border-white/10 bg-neutral-light/90 backdrop-blur-md p-8 sm:p-10 text-center shadow-2xl">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-tertiary/10 border border-tertiary/30 flex items-center justify-center">
+        <span class="material-symbols-outlined text-3xl text-tertiary">engineering</span>
+      </div>
+      <h2 class="font-headline font-bold text-xl sm:text-2xl text-gold-gradient tracking-wider uppercase mb-3" data-i18n="maint-title">
+        Estamos en mantenimiento
+      </h2>
+      <p class="text-sm sm:text-base text-white/70 leading-relaxed mb-7" data-i18n="maint-desc">
+        En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.
+      </p>
+      <a href="index.html" class="inline-flex items-center gap-2 bg-white/5 hover:bg-tertiary hover:text-neutral border border-white/15 hover:border-tertiary text-white/90 font-label font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all">
+        <span class="material-symbols-outlined text-base">home</span>
+        <span data-i18n="maint-btn">Volver al inicio</span>
+      </a>
+    </div>
+  </main>
+
+  <!--
   <main class="flex-1 max-w-3xl mx-auto px-2 sm:px-4 mt-4 w-full flex flex-col gap-5 md:gap-6 relative z-10">
-    <!-- Page 1 -->
     <div id="page-container-1" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-1" src="assets/menu_nuevo/es/pagina_1.webp" alt="Carta Tacos Marrakech - Página 1" class="w-full h-auto block select-none rounded-2xl" loading="eager">
     </div>
-
-    <!-- Page 2 -->
     <div id="page-container-2" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-2" src="assets/menu_nuevo/es/pagina_2.webp" alt="Carta Tacos Marrakech - Página 2" class="w-full h-auto block select-none rounded-2xl" loading="lazy">
     </div>
-
-    <!-- Page 3 -->
     <div id="page-container-3" class="w-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-neutral-light">
       <img id="img-menu-3" src="assets/menu_nuevo/es/pagina_3.webp" alt="Carta Tacos Marrakech - Página 3" class="w-full h-auto block select-none rounded-2xl" loading="lazy">
     </div>
   </main>
 
-  <!-- Interactive Floating Zoom Instruction -->
   <div class="text-center mt-6 mb-8 text-xs text-white/40 px-4">
     <span class="material-symbols-outlined align-middle text-sm mr-1">zoom_in</span>
     <span data-i18n="zoom-hint">Puedes ampliar las imágenes pellizcando la pantalla o tocándolas dos veces.</span>
   </div>
+  -->
 
 
 
@@ -163,6 +177,9 @@
       es: {
         back: "Atrás",
         subtitle: "Carta Digital",
+        "maint-title": "Estamos en mantenimiento",
+        "maint-desc": "En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.",
+        "maint-btn": "Volver al inicio",
         download: "Descargar PDF",
         "page1-name": "Portada",
         "page2-name": "Desayunos y Platos",
@@ -178,6 +195,9 @@
       en: {
         back: "Back",
         subtitle: "Digital Menu",
+        "maint-title": "Under Maintenance",
+        "maint-desc": "Our digital menu is currently temporarily unavailable due to maintenance. We apologize for the inconvenience.",
+        "maint-btn": "Back to Home",
         download: "Download PDF",
         "page1-name": "Cover",
         "page2-name": "Breakfast & Mains",
@@ -193,6 +213,9 @@
       fr: {
         back: "Retour",
         subtitle: "Carte Digitale",
+        "maint-title": "En maintenance",
+        "maint-desc": "La carte digitale est actuellement temporairement indisponible pour cause de maintenance. Veuillez nous excuser pour la gêne occasionnée.",
+        "maint-btn": "Retour à l'accueil",
         download: "Télécharger PDF",
         "page1-name": "Couverture",
         "page2-name": "Petits Déj & Plats",
@@ -231,16 +254,20 @@
         }
       });
 
-      // Update Images
-      document.getElementById('img-menu-1').src = `assets/menu_nuevo/${lang}/pagina_1.webp`;
-      document.getElementById('img-menu-2').src = `assets/menu_nuevo/${lang}/pagina_2.webp`;
-      document.getElementById('img-menu-3').src = `assets/menu_nuevo/${lang}/pagina_3.webp`;
-      
-      // Update alt tags
-      const langNames = { es: "Español", en: "English", fr: "Français" };
-      document.getElementById('img-menu-1').alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 1`;
-      document.getElementById('img-menu-2').alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 2`;
-      document.getElementById('img-menu-3').alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 3`;
+      // Update Images (if active)
+      const img1 = document.getElementById('img-menu-1');
+      const img2 = document.getElementById('img-menu-2');
+      const img3 = document.getElementById('img-menu-3');
+      if (img1 && img2 && img3) {
+        img1.src = `assets/menu_nuevo/${lang}/pagina_1.webp`;
+        img2.src = `assets/menu_nuevo/${lang}/pagina_2.webp`;
+        img3.src = `assets/menu_nuevo/${lang}/pagina_3.webp`;
+
+        const langNames = { es: "Español", en: "English", fr: "Français" };
+        img1.alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 1`;
+        img2.alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 2`;
+        img3.alt = `Tacos Marrakech Menu (${langNames[lang]}) - Page 3`;
+      }
 
       highlightActiveNavButtonOnScroll();
     }

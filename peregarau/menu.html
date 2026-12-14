@@ -135,23 +135,12 @@
     </div>
   </header>
 
-  <!-- Main Content - Maintenance Notice -->
-  <main class="flex-1 max-w-xl mx-auto px-4 mt-12 sm:mt-20 w-full flex flex-col items-center justify-center relative z-10">
-    <div class="w-full rounded-2xl border border-white/10 bg-neutral-light/90 backdrop-blur-md p-8 sm:p-10 text-center shadow-2xl">
-      <div class="w-16 h-16 mx-auto mb-5 rounded-full bg-tertiary/10 border border-tertiary/30 flex items-center justify-center">
-        <span class="material-symbols-outlined text-3xl text-tertiary">engineering</span>
-      </div>
-      <h2 id="maint-title" class="font-headline font-bold text-xl sm:text-2xl text-gold-gradient tracking-wider uppercase mb-3">
-        Estamos en mantenimiento
-      </h2>
-      <p id="maint-desc" class="text-sm sm:text-base text-white/70 leading-relaxed mb-7">
-        En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.
-      </p>
-      <a href="index.html" class="inline-flex items-center gap-2 bg-white/5 hover:bg-tertiary hover:text-neutral border border-white/15 hover:border-tertiary text-white/90 font-label font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-full transition-all">
-        <span class="material-symbols-outlined text-base">home</span>
-        <span id="maint-btn">Volver al inicio</span>
-      </a>
-    </div>
+  <!-- Main Content - Infinite Loading State -->
+  <main class="flex-1 max-w-xl mx-auto px-4 mt-24 sm:mt-32 w-full flex flex-col items-center justify-center relative z-10 text-center">
+    <div class="w-12 h-12 mb-5 rounded-full border-4 border-white/10 border-t-tertiary animate-spin"></div>
+    <p id="loading-menu-text" class="font-headline text-sm sm:text-base text-gold-gradient tracking-[0.2em] uppercase animate-pulse">
+      Cargando carta...
+    </p>
   </main>
 
   <!--
@@ -222,30 +211,13 @@
         }
       });
 
-      const maintTranslations = {
-        es: {
-          title: "Estamos en mantenimiento",
-          desc: "En estos momentos la carta digital se encuentra temporalmente fuera de servicio por tareas de mantenimiento. Disculpa las molestias.",
-          btn: "Volver al inicio"
-        },
-        en: {
-          title: "Under Maintenance",
-          desc: "Our digital menu is currently temporarily unavailable due to maintenance. We apologize for the inconvenience.",
-          btn: "Back to Home"
-        },
-        fr: {
-          title: "En maintenance",
-          desc: "La carte digitale est actuellement temporairement indisponible pour cause de maintenance. Veuillez nous excuser pour la gêne occasionnée.",
-          btn: "Retour à l'accueil"
-        }
+      const loadingTranslations = {
+        es: "Cargando carta...",
+        en: "Loading menu...",
+        fr: "Chargement de la carte..."
       };
-      const t = maintTranslations[lang] || maintTranslations['es'];
-      const titleEl = document.getElementById('maint-title');
-      const descEl = document.getElementById('maint-desc');
-      const btnEl = document.getElementById('maint-btn');
-      if (titleEl) titleEl.textContent = t.title;
-      if (descEl) descEl.textContent = t.desc;
-      if (btnEl) btnEl.textContent = t.btn;
+      const loadingEl = document.getElementById('loading-menu-text');
+      if (loadingEl) loadingEl.textContent = loadingTranslations[lang] || loadingTranslations['es'];
 
       const data = menuLanguages[lang] || menuLanguages['es'];
       

@@ -100,21 +100,26 @@
   <!-- Patrón de Fondo de Marrakech -->
   <div class="absolute inset-0 moroccan-pattern pointer-events-none"></div>
 
-  <!-- ========================================================================= -->
-  <!-- DIAPOSITIVA 1: BIENVENIDA + PORTADA CENTRADA + QR MULTIIDIOMA             -->
-  <!-- ========================================================================= -->
+  <!-- Estado de carga lenta e infinita para Smart TV -->
+  <main id="tv-loading-screen" class="relative z-10 flex flex-col items-center justify-center text-center px-6 opacity-0 transition-opacity duration-1000">
+    <div class="w-16 h-16 mb-6 rounded-full border-4 border-white/10 border-t-tertiary animate-spin"></div>
+    <p id="tv-loading-text" class="font-headline text-base sm:text-xl text-gold-gradient tracking-[0.25em] uppercase animate-pulse">
+      Cargando carta...
+    </p>
+  </main>
+
+  <!--
+  =========================================================================
+  DIAPOSITIVA 1: BIENVENIDA + PORTADA CENTRADA + QR MULTIIDIOMA
+  =========================================================================
   <div id="slide-portada" class="slide-fade absolute inset-0 opacity-0 hidden grid grid-cols-12 w-full h-full p-6 gap-6 z-10 items-center overflow-hidden">
-    <!-- Fondo difuminado de Portada con overlay cálido oscuro -->
     <div class="absolute inset-0 z-0 scale-105 filter blur-[35px] brightness-[0.25] contrast-[1.1]">
       <img id="bg-portada" src="" class="w-full h-full object-cover" alt="" />
     </div>
     <div class="absolute inset-0 bg-[#0E0907]/60 z-0 pointer-events-none"></div>
 
-    <!-- Columna Izquierda: Mensaje de Bienvenida y Locales (Agrandado para Smart TV) -->
     <div class="col-span-3 flex flex-col justify-start h-[90vh] bg-[#140E0C]/95 border border-tertiary/25 rounded-3xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85)] relative overflow-hidden z-10 gap-10">
-      <!-- Cabecera -->
       <div class="text-center">
-        <!-- Logo -->
         <div class="mx-auto w-24 h-24 rounded-full overflow-hidden border-2 border-tertiary shadow-lg mb-5 bg-neutral">
           <img src="assets/logo.jpg" alt="Logo Marrakech" class="w-full h-full object-cover">
         </div>
@@ -123,10 +128,8 @@
         <p class="text-xs font-label text-tertiary/90 tracking-[0.28em] uppercase mt-2">Sabores de Marruecos</p>
       </div>
 
-      <!-- Locales -->
       <div class="border-t border-white/10 pt-8 flex flex-col gap-8 text-left">
         <p class="text-xs text-white/40 uppercase tracking-widest font-label text-center mb-1">Nuestras Tiendas:</p>
-        
         <div class="flex items-start gap-4">
           <svg class="w-6 h-6 text-tertiary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -137,7 +140,6 @@
             <span class="text-white/60 text-[14px] block leading-tight mt-1.5 font-body">Plaza de Pere Garau, 18</span>
           </div>
         </div>
-
         <div class="flex items-start gap-4">
           <svg class="w-6 h-6 text-tertiary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -148,7 +150,6 @@
             <span class="text-white/60 text-[14px] block leading-tight mt-1.5 font-body">Carrer de Capità Vila, 14</span>
           </div>
         </div>
-
         <div class="flex items-start gap-4">
           <svg class="w-6 h-6 text-tertiary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -162,7 +163,6 @@
       </div>
     </div>
 
-    <!-- Columna Central: Imagen de la Portada Física -->
     <div class="col-span-6 flex justify-center items-center h-[94vh] z-10">
       <div class="h-[90vh] aspect-[1426/1750] rounded-2xl overflow-hidden border-[4px] border-tertiary/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-neutral-light relative">
         <div class="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none z-20"></div>
@@ -170,25 +170,19 @@
       </div>
     </div>
 
-    <!-- Columna Derecha: Código QR Multilingüe (Banderas en formato vectorial SVG a color real) -->
     <div class="col-span-3 flex flex-col justify-center items-center h-[90vh] bg-[#140E0C]/95 border border-tertiary/25 rounded-3xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.85)] z-10">
       <div class="text-center mb-6">
         <h3 class="text-gold-gradient font-headline text-xl font-black tracking-widest uppercase">Carta Multiidioma</h3>
         <p class="text-white/60 text-sm mt-2 font-semibold">Escanea con tu móvil</p>
       </div>
-      
-      <!-- Código QR con Marco de Oro Premium -->
       <div class="p-1.5 rounded-3xl bg-gradient-to-br from-tertiary via-amber-200 to-tertiary shadow-[0_10px_35px_rgba(212,168,75,0.3)]">
         <div class="bg-white p-3 rounded-[22px]">
           <img id="qr-code-img" src="assets/qr.jpg" class="w-[140px] h-[140px] rounded-xl object-cover" alt="QR Menú" />
         </div>
       </div>
-
-      <!-- Banderas vectoriales SVG a color (Soluciona el problema de banderas en blanco y negro en televisores) -->
       <div class="mt-6 w-full text-center">
         <p class="text-[10px] text-white/40 uppercase tracking-widest font-label mb-3">Idiomas disponibles:</p>
         <div class="flex items-center justify-center gap-3.5 bg-neutral/40 border border-white/10 px-4 py-2.5 rounded-full">
-          <!-- España -->
           <div class="flex items-center gap-1.5">
             <svg class="w-6 h-4 rounded-sm shadow-md" viewBox="0 0 750 500">
               <rect width="750" height="500" fill="#c11a2a"/>
@@ -197,7 +191,6 @@
             <span class="text-white/90 text-[11px] font-bold">ES</span>
           </div>
           <div class="w-1 h-1 rounded-full bg-white/20"></div>
-          <!-- Reino Unido -->
           <div class="flex items-center gap-1.5">
             <svg class="w-6 h-4 rounded-sm shadow-md" viewBox="0 0 50 30">
               <rect width="50" height="30" fill="#00247d"/>
@@ -209,7 +202,6 @@
             <span class="text-white/90 text-[11px] font-bold">EN</span>
           </div>
           <div class="w-1 h-1 rounded-full bg-white/20"></div>
-          <!-- Francia -->
           <div class="flex items-center gap-1.5">
             <svg class="w-6 h-4 rounded-sm shadow-md" viewBox="0 0 9 6">
               <rect width="3" height="6" fill="#00209F"/>
@@ -220,12 +212,9 @@
           </div>
         </div>
       </div>
-
-      <!-- Redes Sociales -->
       <div class="mt-6 pt-5 border-t border-white/10 w-full flex flex-col items-center gap-3">
         <p class="text-[10px] text-white/40 uppercase tracking-widest font-label">Síguenos en Redes:</p>
         <div class="flex flex-col gap-3 w-full px-4">
-          <!-- Instagram -->
           <div class="flex items-center gap-3 text-sm text-white/80">
             <svg class="w-5 h-5 text-tertiary shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -234,7 +223,6 @@
             </svg>
             <span class="font-semibold text-[13px] truncate">@tacos.marrakech</span>
           </div>
-          <!-- TikTok -->
           <div class="flex items-center gap-3 text-sm text-white/80">
             <svg class="w-5 h-5 text-tertiary shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
@@ -246,11 +234,10 @@
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- DIAPOSITIVA 2: CARTA DOBLE MAXIMIZADA A PANTALLA COMPLETA (SIN IMÁGENES)   -->
-  <!-- ========================================================================= -->
+  =========================================================================
+  DIAPOSITIVA 2: CARTA DOBLE MAXIMIZADA A PANTALLA COMPLETA (SIN IMÁGENES)
+  =========================================================================
   <div id="slide-menu" class="slide-fade absolute inset-0 opacity-0 hidden flex items-center justify-between overflow-hidden px-8 z-10">
-    <!-- Fondo difuminado compuesto con overlay cálido oscuro -->
     <div class="absolute inset-0 z-0 scale-105 filter blur-[35px] brightness-[0.25] contrast-[1.1] flex">
       <div class="w-1/2 h-full overflow-hidden">
         <img id="bg-menu-left" src="" class="w-full h-full object-cover" alt="" />
@@ -260,43 +247,26 @@
       </div>
     </div>
     <div class="absolute inset-0 bg-[#0E0907]/60 z-0 pointer-events-none"></div>
-    
-    <!-- Texto vertical decorativo a la izquierda para rellenar de forma premium -->
     <div class="vertical-text text-[11px] font-headline tracking-[0.35em] text-tertiary/40 uppercase select-none pointer-events-none">
       • Tacos Marrakech Palma • Especialidades de Marruecos •
     </div>
-
-    <!-- Contenedor Doble Central (Maximizado a h-[98vh] para máxima legibilidad) -->
     <div class="flex gap-4 items-center justify-center h-[98vh] flex-1">
-      <!-- Página Izquierda (Pág 2) -->
       <div class="h-[98vh] aspect-[1426/2000] rounded-2xl overflow-hidden border-[4px] border-tertiary/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-neutral-light relative">
         <div class="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none z-20"></div>
         <img id="img-menu-left" src="" class="w-full h-full object-contain select-none" alt="Menú Izquierda" />
       </div>
-      <!-- Página Derecha (Pág 3) -->
       <div class="h-[98vh] aspect-[1426/2000] rounded-2xl overflow-hidden border-[4px] border-tertiary/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-neutral-light relative">
         <div class="absolute inset-0 border border-white/10 rounded-2xl pointer-events-none z-20"></div>
         <img id="img-menu-right" src="" class="w-full h-full object-contain select-none" alt="Menú Derecha" />
       </div>
     </div>
-
-    <!-- Texto vertical decorativo a la derecha para rellenar de forma premium -->
     <div class="vertical-text text-[11px] font-headline tracking-[0.35em] text-tertiary/40 uppercase select-none pointer-events-none rotate-180">
       • Carta Oficial de Menú • Sabores de Marruecos •
     </div>
   </div>
+  -->
 
   <script>
-    const langFlags = {
-      es: "🇪🇸",
-      en: "🇬🇧",
-      fr: "🇫🇷"
-    };
-
-    // Tiempos optimizados de lectura lenta
-    const TIME_PORTADA = 10000; // 10 segundos para la portada
-    const TIME_MENU = 35000;    // 35 segundos para la carta doble (más de 3 veces más de tiempo)
-
     // Ocultar cursor en inactividad
     let cursorTimeout;
     document.addEventListener("mousemove", () => {
@@ -307,12 +277,47 @@
       }, 3000);
     });
 
+    // Estado de carga lenta e infinita en Smart TV
+    window.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const langParam = params.get("lang") || "es";
+      const loadingTexts = {
+        es: "Cargando carta...",
+        en: "Loading menu...",
+        fr: "Chargement de la carte..."
+      };
+
+      const loadingTextEl = document.getElementById("tv-loading-text");
+      if (loadingTextEl) {
+        loadingTextEl.textContent = loadingTexts[langParam] || loadingTexts.es;
+      }
+
+      // Simular arranque lento antes de mostrar el bucle infinito de carga
+      setTimeout(() => {
+        const loadingScreen = document.getElementById("tv-loading-screen");
+        if (loadingScreen) {
+          loadingScreen.classList.remove("opacity-0");
+          loadingScreen.classList.add("opacity-100");
+        }
+      }, 2500);
+    });
+
+    /*
+    const langFlags = {
+      es: "🇪🇸",
+      en: "🇬🇧",
+      fr: "🇫🇷"
+    };
+
+    const TIME_PORTADA = 10000;
+    const TIME_MENU = 35000;
+
     function preloadImages(urls) {
       const promises = urls.map(url => {
         return new Promise((resolve) => {
           const img = new Image();
           img.onload = resolve;
-          img.onerror = resolve; // resolver de todos modos para no bloquear
+          img.onerror = resolve;
           img.src = url;
         });
       });
@@ -324,12 +329,10 @@
       const langParam = params.get('lang') || 'es';
       const flag = langFlags[langParam] || '🇪🇸';
 
-      // Rutas de imágenes
       const pathPortada = `Carta A4.pdf/${flag}.png`;
       const pathMenuLeft = `Carta A4.pdf/${flag} (2).png`;
       const pathMenuRight = `Carta A4.pdf/${flag} (3).png`;
 
-      // Cargar imágenes
       document.getElementById("img-portada").src = pathPortada;
       document.getElementById("bg-portada").src = pathPortada;
 
@@ -339,7 +342,6 @@
       document.getElementById("img-menu-right").src = pathMenuRight;
       document.getElementById("bg-menu-right").src = pathMenuRight;
 
-      // Precargar imágenes antes de iniciar la animación para evitar parpadeos o pantallas en negro
       preloadImages([pathPortada, pathMenuLeft, pathMenuRight]).then(() => {
         startLoop();
       });
@@ -357,7 +359,7 @@
           setTimeout(() => {
             slidePortada.classList.add("active");
           }, 50);
-        }, 1800); // Esperar a que se desvanezca la anterior
+        }, 1800);
 
         setTimeout(showMenu, TIME_PORTADA + 1800);
       }
@@ -370,12 +372,11 @@
           setTimeout(() => {
             slideMenu.classList.add("active");
           }, 50);
-        }, 1800); // Esperar a que se desvanezca la anterior
+        }, 1800);
 
         setTimeout(showPortada, TIME_MENU + 1800);
       }
 
-      // Mostrar Portada Inicial
       slidePortada.classList.remove("hidden");
       setTimeout(() => {
         slidePortada.classList.add("active");
@@ -385,6 +386,7 @@
     }
 
     window.addEventListener("DOMContentLoaded", init);
+    */
   </script>
 
   <!-- Supabase Keep-Alive & Client Integration -->
